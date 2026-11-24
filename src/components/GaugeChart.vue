@@ -293,7 +293,7 @@ export default {
     loadColors() {
       const colors = getColors(this.percentagesParse.length, this.paletteType, this.paletteColors);
       this.colorParse = colors.background;
-      if (this.stacked && this.paletteType === 'gradient') {
+      if ([true, 'true', ''].includes(this.stacked) && this.paletteType === 'gradient') {
         this.colorParse = this.colorParse[0];
       }
     },
@@ -310,9 +310,9 @@ export default {
       this.loadColors();
     },
     displayTooltip(e, index) {
-      this.tooltip.name = this.stacked ? 'Répartition' : this.nameParse[index];
-      this.tooltip.value = this.stacked ? this.percentagesParse : [this.percentagesParse[index]];
-      this.tooltip.color = this.stacked ? this.colorParse : [this.colorParse[index]];
+      this.tooltip.name = [true, 'true', ''].includes(this.stacked) ? 'Répartition' : this.nameParse[index];
+      this.tooltip.value = [true, 'true', ''].includes(this.stacked) ? this.percentagesParse : [this.percentagesParse[index]];
+      this.tooltip.color = [true, 'true', ''].includes(this.stacked) ? this.colorParse : [this.colorParse[index]];
 
       this.$nextTick(() => {
         const chartEl = e.target.closest('.chart');
