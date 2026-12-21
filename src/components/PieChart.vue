@@ -67,7 +67,7 @@
             >
               <span
                 class="legend_dot"
-                :style="{ 'background-color': colorParse[0][index] }"
+                :style="{ backgroundColor: colorParse[0][index] }"
               />
               <p class="fr-text--sm fr-text--bold fr-ml-1w fr-mb-0">
                 {{ capitalize(item) }}
@@ -469,7 +469,6 @@ export default {
         return;
       }
 
-      // eslint-disable-next-line no-unused-vars
       const theme = e.detail.theme;
       this.loadColors();
 

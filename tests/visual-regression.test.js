@@ -1,6 +1,6 @@
 // This test require the project to be build and storybook running to work
 
-import { test, expect } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 import { basename } from 'node:path';
 
 // Small hack because page.waitForSelector is not working with storybook

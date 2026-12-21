@@ -66,7 +66,9 @@
             >
               <span
                 class="legend_dot"
-                :style="{ 'background-color': Array.isArray(colorParse[index]) ? colorParse[index][0] : colorParse[index] }"
+                :style="{
+                  'background-color': Array.isArray(colorParse[index]) ? colorParse[index][0] : colorParse[index],
+                }"
               />
               <p class="fr-text--sm fr-text--bold fr-ml-1w fr-mb-0">
                 {{ capitalize(item) }}

@@ -74,7 +74,7 @@
             >
               <span
                 class="legend_dot"
-                :style="{ 'background-color': colorParse[index] }"
+                :style="{ backgroundColor: colorParse[index] }"
               />
               <p class="fr-text--sm fr-text--bold fr-ml-1w fr-mb-0">
                 {{ capitalize(item) }}
@@ -259,7 +259,9 @@ export default {
         this.percentagesParse = exactPercentages.map((percentage) => Math.floor(percentage));
         let remaining = 100 - this.percentagesParse.reduce((acc, val) => acc + val, 0);
 
-        const fractionalParts = exactPercentages.map((percentage, index) => ({ index, fraction: percentage - Math.floor(percentage) })).sort((first, second) => second.fraction - first.fraction);
+        const fractionalParts = exactPercentages
+          .map((percentage, index) => ({ index, fraction: percentage - Math.floor(percentage) }))
+          .sort((first, second) => second.fraction - first.fraction);
 
         for (let i = 0; i < remaining; i++) {
           this.percentagesParse[fractionalParts[i].index] += 1;
@@ -305,7 +307,6 @@ export default {
         return;
       }
 
-      // eslint-disable-next-line no-unused-vars
       const theme = e.detail.theme;
       this.loadColors();
     },

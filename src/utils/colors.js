@@ -54,35 +54,36 @@ export const getColors = (count = 1, type = 'categorical', colors = [], highligh
           .map((color) => chroma(color).darken(0.8).hex()),
       ],
     };
-  } else {
-    if (type !== 'categorical') {
-      console.warn(`Unknown color type: ${type}. Returning categorical colors.`);
-    }
-    if (validCustomColors.length === 0) {
-      return {
-        background: Object.values(themeColors).map((color) => color),
-        hover: Object.values(themeColors).map((color) => chroma(color).darken(0.8).hex()),
-      };
-    }
-    let backgroundColors = validCustomColors.map((color) => themeColors[color] || colorSet.default);
-    let hoverColors = validCustomColors.map((color) => (themeColors[color] ? chroma(themeColors[color]).darken(0.8).hex() : chroma(colorSet.default).darken(0.8).hex()));
-    if (highlightIndexes.length > 0) {
-      for (let i = 0; i < count; i++) {
-        if (highlightIndexes.includes(i)) {
-          backgroundColors[i] = validHighlightColor;
-          hoverColors[i] = chroma(validHighlightColor).darken(0.8).hex();
-        } else {
-          backgroundColors[i] = backgroundColors[0];
-          hoverColors[i] = hoverColors[0];
-        }
-      }
-      backgroundColors = [backgroundColors];
-      hoverColors = [hoverColors];
-    }
-
+  }
+  if (type !== 'categorical') {
+    console.warn(`Unknown color type: ${type}. Returning categorical colors.`);
+  }
+  if (validCustomColors.length === 0) {
     return {
-      background: backgroundColors,
-      hover: hoverColors,
+      background: Object.values(themeColors).map((color) => color),
+      hover: Object.values(themeColors).map((color) => chroma(color).darken(0.8).hex()),
     };
   }
+  let backgroundColors = validCustomColors.map((color) => themeColors[color] || colorSet.default);
+  let hoverColors = validCustomColors.map((color) =>
+    themeColors[color] ? chroma(themeColors[color]).darken(0.8).hex() : chroma(colorSet.default).darken(0.8).hex(),
+  );
+  if (highlightIndexes.length > 0) {
+    for (let i = 0; i < count; i++) {
+      if (highlightIndexes.includes(i)) {
+        backgroundColors[i] = validHighlightColor;
+        hoverColors[i] = chroma(validHighlightColor).darken(0.8).hex();
+      } else {
+        backgroundColors[i] = backgroundColors[0];
+        hoverColors[i] = hoverColors[0];
+      }
+    }
+    backgroundColors = [backgroundColors];
+    hoverColors = [hoverColors];
+  }
+
+  return {
+    background: backgroundColors,
+    hover: hoverColors,
+  };
 };

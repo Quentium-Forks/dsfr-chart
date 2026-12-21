@@ -44,7 +44,7 @@
             >
               <span
                 class="legend_dot"
-                :style="{ 'background-color': colorParse[index] }"
+                :style="{ backgroundColor: colorParse[index] }"
               />
               <p class="fr-text--sm fr-text--bold fr-ml-1w fr-mb-0">
                 {{ capitalize(item) }}

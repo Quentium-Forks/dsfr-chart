@@ -446,9 +446,13 @@ const selectedView = ref('chart');
 
 onMounted(async () => {
   await nextTick();
-  chartSources.value = [...document.querySelectorAll(`[databox-id="${props.id}"][databox-type="chart"]`)].map((el) => el.getAttribute('databox-source') || 'default');
+  chartSources.value = [...document.querySelectorAll(`[databox-id="${props.id}"][databox-type="chart"]`)].map(
+    (el) => el.getAttribute('databox-source') || 'default',
+  );
 
-  tableSources.value = [...document.querySelectorAll(`[databox-id="${props.id}"][databox-type="table"]`)].map((el) => el.getAttribute('databox-source') || 'global');
+  tableSources.value = [...document.querySelectorAll(`[databox-id="${props.id}"][databox-type="table"]`)].map(
+    (el) => el.getAttribute('databox-source') || 'global',
+  );
 
   currentSource.value = chartSources.value.includes(props.defaultSource) ? props.defaultSource : chartSources.value[0] || tableSources.value[0];
 

@@ -1,7 +1,6 @@
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 
 const COUNTRY_OVERRIDES = {
   MD: 'Moldavie',
@@ -27,7 +26,7 @@ const CONTINENT_OVERRIDES = {
   RU: 'RU',
 };
 
-const directory = path.dirname(fileURLToPath(import.meta.url));
+const directory = import.meta.dirname;
 
 function parseCsv(content) {
   const rows = [];
@@ -49,7 +48,9 @@ function parseCsv(content) {
       row.push(value);
       value = '';
     } else if ((character === '\n' || character === '\r') && !inQuotes) {
-      if (character === '\r' && content[index + 1] === '\n') index += 1;
+      if (character === '\r' && content[index + 1] === '\n') {
+        index += 1;
+      }
       row.push(value);
       rows.push(row);
       row = [];
@@ -77,7 +78,7 @@ const tsvColumns = tsvHeader.split('\t');
 const isoColumn = tsvColumns.indexOf('#ISO');
 const continentColumn = tsvColumns.indexOf('Continent');
 
-if (isoColumn < 0 || continentColumn < 0) {
+if (isoColumn === -1 || continentColumn === -1) {
   throw new Error('countries.tsv must contain #ISO and Continent columns');
 }
 

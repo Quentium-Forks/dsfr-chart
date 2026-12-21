@@ -7,7 +7,7 @@ import '@/styles/style.scss';
 
 import { html } from 'lit';
 
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener('DOMContentLoaded', () => {
   if (window.dsfr && window.dsfr.start) {
     window.dsfr.start();
   }

@@ -44,7 +44,7 @@
             >
               <span
                 class="legend_dot"
-                :style="{ 'background-color': colorParse[index] }"
+                :style="{ backgroundColor: colorParse[index] }"
               />
               <p class="fr-text--sm fr-text--bold fr-ml-1w fr-mb-0">
                 {{ capitalize(item) }}
@@ -59,11 +59,11 @@
           >
             <span
               class="legend_dash_line"
-              :style="{ 'background-color': hlineColorParse[index] }"
+              :style="{ backgroundColor: hlineColorParse[index] }"
             />
             <span
               class="legend_dash_line legend_dash_line_end"
-              :style="{ 'background-color': hlineColorParse[index] }"
+              :style="{ backgroundColor: hlineColorParse[index] }"
             />
             <p class="fr-text--sm fr-text--bold fr-ml-1w fr-mb-0">
               {{ capitalize(item) }}
@@ -76,11 +76,11 @@
           >
             <span
               class="legend_dash_line"
-              :style="{ 'background-color': vlineColorParse[index] }"
+              :style="{ backgroundColor: vlineColorParse[index] }"
             />
             <span
               class="legend_dash_line legend_dash_line_end"
-              :style="{ 'background-color': vlineColorParse[index] }"
+              :style="{ backgroundColor: vlineColorParse[index] }"
             />
             <p class="fr-text--sm fr-text--bold fr-ml-1w fr-mb-0">
               {{ capitalize(item) }}

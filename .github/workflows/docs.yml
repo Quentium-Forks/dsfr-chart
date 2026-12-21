@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     tags:
-      - "v*"
+      - 'v*'
 
 jobs:
   docs:
@@ -17,7 +17,7 @@ jobs:
       - name: Setup Node LTS
         uses: actions/setup-node@v7
         with:
-          node-version: "lts/*"
+          node-version: 'lts/*'
 
       - name: Install dependencies
         run: npm clean-install
@@ -31,6 +31,6 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./docs
           force_orphan: true
-          user_name: "GitHub Action"
-          user_email: "action@github.com"
-          full_commit_message: "Update documentation"
+          user_name: 'GitHub Action'
+          user_email: 'action@github.com'
+          full_commit_message: 'Update documentation'

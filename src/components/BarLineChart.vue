@@ -40,7 +40,7 @@
             <div class="flex fr-mt-3v fr-mb-1v">
               <span
                 class="legend_dot"
-                :style="{ 'background-color': colorBarParse[0] }"
+                :style="{ backgroundColor: colorBarParse[0] }"
               />
               <p class="fr-text--sm fr-text--bold fr-ml-1w fr-mb-0">
                 {{ capitalize(nameBar) }}
@@ -49,7 +49,7 @@
             <div class="flex fr-mt-3v fr-mb-1v">
               <span
                 class="legend_dot"
-                :style="{ 'background-color': colorLineParse[0] }"
+                :style="{ backgroundColor: colorLineParse[0] }"
               />
               <p class="fr-text--sm fr-text--bold fr-ml-1w fr-mb-0">
                 {{ capitalize(nameLine) }}
@@ -64,11 +64,11 @@
           >
             <span
               class="legend_dash_line"
-              :style="{ 'background-color': hlineColorParse[index] }"
+              :style="{ backgroundColor: hlineColorParse[index] }"
             />
             <span
               class="legend_dash_line legend_dash_line_end"
-              :style="{ 'background-color': hlineColorParse[index] }"
+              :style="{ backgroundColor: hlineColorParse[index] }"
             />
             <p class="fr-text--sm fr-text--bold fr-ml-1w fr-mb-0">
               {{ capitalize(item) }}
@@ -81,11 +81,11 @@
           >
             <span
               class="legend_dash_line"
-              :style="{ 'background-color': vlineColorParse[index] }"
+              :style="{ backgroundColor: vlineColorParse[index] }"
             />
             <span
               class="legend_dash_line legend_dash_line_end"
-              :style="{ 'background-color': vlineColorParse[index] }"
+              :style="{ backgroundColor: vlineColorParse[index] }"
             />
             <p class="fr-text--sm fr-text--bold fr-ml-1w fr-mb-0">
               {{ capitalize(item) }}
@@ -666,10 +666,15 @@ export default {
                   const tooltipValues = [];
                   bodyLines[0].forEach((line, i) => {
                     if (line && line !== 'NaN') {
-                      // Détecter si c'est une barre ou une ligne en fonction de l'index
-                      const displayValue = i === 0 ? `${line}${this.unitTooltipBar ? ` ${this.unitTooltipBar}` : ''}` : `${line}${this.unitTooltipLine ? ` ${this.unitTooltipLine}` : ''}`;
+                      const color = [this.colorBarParse, this.colorLineParse][i];
 
-                      tooltipValues.push({ color: [this.colorBarParse, this.colorLineParse][i], value: displayValue });
+                      // Détecter si c'est une barre ou une ligne en fonction de l'index
+                      const displayValue =
+                        i === 0
+                          ? `${line}${this.unitTooltipBar ? ` ${this.unitTooltipBar}` : ''}`
+                          : `${line}${this.unitTooltipLine ? ` ${this.unitTooltipLine}` : ''}`;
+
+                      tooltipValues.push({ color: color, value: displayValue });
                     }
                   });
                   this.tooltipValues = tooltipValues;
