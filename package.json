@@ -1,9 +1,9 @@
 {
   "name": "@gouvfr/dsfr-chart",
-  "version": "2.1.1",
+  "version": "2.2.0",
   "description": "Système de Design de l'État - Visualisation graphique",
   "license": "MIT",
-  "author": "Service d'Information du Gouvernement <missak.keloglanian@pm.gouv.fr>",
+  "author": "Direction Interministérielle de la Communication Publique <missak.keloglanian@pm.gouv.fr>",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/GouvernementFR/dsfr-chart.git"
@@ -15,7 +15,7 @@
     "CHANGELOG.md"
   ],
   "engines": {
-    "node": "^20.19.0 || ^22.12.0 || >=24.0.0"
+    "node": "^22.12.0 || >=24.0.0"
   },
   "type": "module",
   "main": "./dist/DSFRChart/DSFRChart.umd.cjs",
@@ -55,8 +55,8 @@
   "scripts": {
     "dev": "vite --config=vite-docs.config.js",
     "serve": "vite preview --config=vite-docs.config.js",
-    "lint": "eslint --fix src/",
-    "format": "prettier --write src/",
+    "lint": "bun lint",
+    "format": "bun fmt",
     "build:docs": "vite build --config=vite-docs.config.js",
     "build": "vite build --config=vite-components.config.js",
     "build-bar": "LIBRARY=BarChart vite build --config=vite-components.config.js",
@@ -78,25 +78,17 @@
     "release": "npm run build:components && npm publish"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
     "@gouvfr/dsfr": "^1.15.4",
     "@jpinsonneau/html-to-image": "1.11.13",
     "@playwright/test": "^1.66.1",
     "@storybook/web-components-vite": "^11.0.7",
     "@types/node": "^26.6.12",
     "@vitejs/plugin-vue": "^6.1.2",
-    "@vue/eslint-config-prettier": "^10.2.0",
     "chart.js": "^4.6.3",
     "chroma-js": "^3.3.0",
     "concurrently": "^10.1.0",
     "dompurify": "^3.5.2",
-    "eslint": "^10.17.0",
-    "eslint-plugin-storybook": "^11.0.7",
-    "eslint-plugin-vue": "^10.13.0",
-    "eslint-plugin-vue-scoped-css": "^3.1.4",
-    "globals": "^17.15.0",
     "lit": "^3.3.3",
-    "prettier": "^3.10.3",
     "sass": "^1.109.0",
     "standard": "^17.1.2",
     "storybook": "^11.0.7",

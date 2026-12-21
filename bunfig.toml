@@ -1,0 +1,29 @@
+[fmt]
+printWidth = 160
+semi = true
+singleQuote = true
+ignorePatterns = ["README.md"]
+
+[[fmt.overrides]]
+files = ["*.vue", "*.stories.js"]
+options = { singleAttributePerLine = true }
+
+[[fmt.overrides]]
+files = ["src/components/doc/*"]
+options = { printWidth = 999 }
+
+[lint]
+ignorePatterns = []
+
+[lint.categories]
+# Sometimes it's useful to enable certain lint categories for stricter checks, but don't always accept the changes
+# suspicious = "warn"
+# perf = "warn"
+# correctness = "warn"
+# pedantic = "warn"
+# style = "warn"
+# restriction = "warn"
+# nursery = "warn"
+
+[lint.rules]
+one-var = "off" # Keep each variable declaration separate
