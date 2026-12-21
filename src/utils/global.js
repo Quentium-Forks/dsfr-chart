@@ -101,7 +101,7 @@ export const getAca = (code) => FRANCE.find((item) => item.academy_value === cod
  * @param {string} code The country code
  * @returns {object} The country object
  */
-export const getCountry = (code) => WORLD.find((item) => item.country_value === code);
+export const getCountry = (code) => WORLD.find((item) => item.iso === code);
 
 /**
  * Retrieve all department codes
@@ -125,7 +125,7 @@ export const getAllAca = () => FRANCE.map((item) => item.academy_value);
  * Retrieve all country codes
  * @returns {string[]} The country codes
  */
-export const getAllCountries = () => WORLD.map((item) => item.country_value);
+export const getAllCountries = () => WORLD.map((item) => item.iso);
 
 /**
  * Retrieve the department codes from a region code
@@ -153,8 +153,8 @@ export const getDepsFromAca = (code) => {
  * @returns {string[]} The country codes
  */
 export const getCountriesFromContinent = (code) => {
-  const items = WORLD.filter((item) => item.continent_value === code);
-  return items.map((item) => item.country_value);
+  const items = WORLD.filter((item) => item.cont === code);
+  return items.map((item) => item.iso);
 };
 
 /**

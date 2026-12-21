@@ -240,6 +240,14 @@ export default {
       type: String,
       default: 'dep',
     },
+    displayCircles: {
+      type: [Boolean, String],
+      default: true,
+    },
+    displayLakes: {
+      type: [Boolean, String],
+      default: true,
+    },
     name: {
       type: String,
       default: 'Données',
@@ -282,6 +290,8 @@ export default {
       MapProps: {
         viewBox: '0 0 1010 1010',
         displayPath: {},
+        displayCircles: [true, 'true', ''].includes(this.displayCircles),
+        displayLakes: [true, 'true', ''].includes(this.displayLakes),
         colorStroke: '#FFFFFF',
       },
       tooltip: {
@@ -396,7 +406,7 @@ export default {
             // listDep = [this.getAca(zoomDep).value];
             listDep = this.getAllAca();
           } else if (this.isWorld) {
-            const continent = this.getCountry(zoomDep).continent_value;
+            const continent = this.getCountry(zoomDep).cont;
             listDep = this.getCountriesFromContinent(continent);
             // listDep = this.getAllCountries();
           }
@@ -442,9 +452,11 @@ export default {
 
         if (!this.zoomDep) {
           // Reset the fill and stroke for all paths
-          mapElements[0].setAttribute('fill', colorScale(this.dataParse[key]));
-          mapElements[0].setAttribute('stroke', this.MapProps.colorStroke);
-          mapElements[0].setAttribute('stroke-width', '.2%');
+          for (const mapElement of mapElements) {
+            mapElement.setAttribute('fill', colorScale(this.dataParse[key]));
+            mapElement.setAttribute('stroke', this.MapProps.colorStroke);
+            mapElement.setAttribute('stroke-width', '.2%');
+          }
           this.MapProps.displayPath[className] = '';
         } else {
           const polygon = mapElements[0].getBBox();
@@ -458,11 +470,15 @@ export default {
 
             if (zoomDep === key) {
               // Highlight the selected path with a stroke
-              mapElements[0].setAttribute('fill', colorScale(this.dataParse[zoomDep]));
-              mapElements[0].setAttribute('stroke', '#1212FF');
-              mapElements[0].setAttribute('stroke-width', '.5%');
+              for (const mapElement of mapElements) {
+                mapElement.setAttribute('fill', colorScale(this.dataParse[zoomDep]));
+                mapElement.setAttribute('stroke', '#1212FF');
+                mapElement.setAttribute('stroke-width', '.5%');
+              }
               // Teleport to end of SVG to be on top for stroke
-              mapElements[0].parentNode.appendChild(mapElements[0]);
+              for (const mapElement of Array.from(mapElements)) {
+                mapElement.parentNode.appendChild(mapElement);
+              }
               this.MapProps.displayPath[className] = '';
               xmin.push(polygon.x);
               ymin.push(polygon.y);
@@ -470,10 +486,16 @@ export default {
               ymax.push(polygon.y + polygon.height);
             } else if (listDep.includes(key)) {
               // Fill with the lighter color for other paths
-              mapElements[0].setAttribute('fill', colorScale(this.dataParse[key]).alpha(0.6));
-              mapElements[0].setAttribute('stroke', this.MapProps.colorStroke);
-              mapElements[0].setAttribute('stroke-width', '.2%');
+              for (const mapElement of mapElements) {
+                mapElement.setAttribute('fill', colorScale(this.dataParse[key]).alpha(0.6));
+                mapElement.setAttribute('stroke', this.MapProps.colorStroke);
+                mapElement.setAttribute('stroke-width', '.2%');
+              }
               this.MapProps.displayPath[className] = '';
+              // Kiribati, Cook island and French Polynesia are skipped for zoom calculations
+              if (['KI', 'CK', 'PF'].includes(key)) {
+                continue;
+              }
               xmin.push(polygon.x);
               ymin.push(polygon.y);
               xmax.push(polygon.x + polygon.width);
@@ -514,7 +536,7 @@ export default {
             this.InfoProps.localisation = this.getAca(zoomDep).academy;
           } else if (this.isWorld) {
             this.InfoProps.level = 'dans le monde';
-            this.InfoProps.localisation = this.getCountry(zoomDep).country;
+            this.InfoProps.localisation = this.getCountry(zoomDep).name;
           }
           this.InfoProps.value = this.value;
           this.InfoProps.valueNat = this.dataParse[zoomDep];
@@ -546,7 +568,7 @@ export default {
         if (this.isWorld) {
           this.InfoProps.localisation = 'Monde';
           this.InfoProps.level = 'dans le monde';
-          this.MapProps.viewBox = '0 0 1010 710';
+          this.MapProps.viewBox = '0 0 2048 1000';
         } else {
           this.InfoProps.localisation = 'France';
           this.InfoProps.level = 'en France';
@@ -584,7 +606,7 @@ export default {
         } else if (this.isAca && this.getAca(hoverValue)) {
           this.tooltip.place = this.getAca(hoverValue).academy;
         } else if (this.isWorld && this.getCountry(hoverValue)) {
-          this.tooltip.place = this.getCountry(hoverValue).country;
+          this.tooltip.place = this.getCountry(hoverValue).name;
         }
       }
 
